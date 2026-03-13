@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="et" data-section="uudised">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ERR Uudised – err.ee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    /*
+     * ERR UUDISPORTAAL – Disainiprototüüp
+     * WCAG 2.1 AA nõuetega kooskõlas
+     * Kujundussüsteem põhineb Orpheus/Jupiter portaalide käekirjal
+     * Fondid: Inter (põhifont), Montserrat (kategooriad)
+     */
+
+    /* ── DESIGN TOKENS ─────────────────────────────────────────── */
+    :root {
+      /* Global colours */
+      --c-nav-bg:       #1b1b1b;
+      --c-nav-text:     rgba(255,255,255,.9);
+      --c-bg:           #ffffff;
+      --c-surface:      #f7f7f7;
+      --c-fill:         #e8e6e6;
+      --c-text:         #1b1b1b;
+      --c-text-2:       #5a5a5a;
+      --c-border:       rgba(116,119,127,.18);
+      --c-link:         #1b4fbb;
+      --c-focus:        #005fcc;
+
+      /* Section accent colours – all pass WCAG AA 4.5:1 on white */
+      --c-uudised:      #c8271e; /* 5.5:1 ✓ */
+      --c-sport:        #0055a5; /* 7.3:1 ✓ */
+      --c-kultuur:      #7b2d9e; /* 7.7:1 ✓ */
+      --c-eeter:        #1a2e73; /* 9.5:1 ✓ */
+      --c-novaator:     #0a6b68; /* 4.8:1 ✓ */
+      --c-info:         #7a5000; /* 6.8:1 ✓ */
+
+      --accent:         var(--c-uudised);
+
+      /* Spacing */
+      --sp-xs: 4px;  --sp-sm: 8px;  --sp-md: 12px;
+      --sp-lg: 16px; --sp-xl: 24px; --sp-2xl: 32px; --sp-3xl: 48px;
+
+      /* Radii */
+      --r-sm: 4px; --r-md: 8px; --r-lg: 12px;
+
+      /* Layout */
+      --max-w: 1440px;
+      --nav-h: 48px;
+      --pnav-h: 60px;
+
+      /* Typography */
+      --f-main: 'Inter', system-ui, -apple-system, sans-serif;
+      --f-cat:  'Montserrat', sans-serif;
+    }
+
+    /* Section variants */
+    [data-section="sport"]    { --accent: var(--c-sport);    }
+    [data-section="kultuur"]  { --accent: var(--c-kultuur);  }
+    [data-section="eeter"]    { --accent: var(--c-eeter);    }
+    [data-section="novaator"] { --accent: var(--c-novaator); }
+    [data-section="info"]     { --accent: var(--c-info);     }
+
+    /* ── RESET ──────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body { font-family: var(--f-main); color: var(--c-text); background: var(--c-bg);
+           line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    img  { max-width: 100%; display: block; object-fit: cover; }
+    ul, ol { list-style: none; }
+    a  { color: inherit; text-decoration: none; }
+    button { cursor: pointer; font-family: var(--f-main); border: none; background: none; }
+
+    /* WCAG 2.4.7 – Focus visible */
+    :focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; border-radius: var(--r-sm); }
+    :focus:not(:focus-visible) { outline: none; }
+
+    /* Screen-reader only helper */
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+               overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+    /* ── SKIP LINK (WCAG 2.4.1) ────────────────────────────────── */
+    .skip-link { position:absolute; top:-100%; left:0; z-index:9999;
+                 background:var(--c-focus); color:#fff; padding:var(--sp-sm) var(--sp-lg);
+                 font-size:.875rem; font-weight:600; border-radius:0 0 var(--r-sm) 0;
+                 transition:top .1s; }
+    .skip-link:focus { top:0; outline:none; }
+
+    /* ── GLOBAL NAV ─────────────────────────────────────────────── */
+    .gnav { background:var(--c-nav-bg); height:var(--nav-h);
+            position:sticky; top:0; z-index:200; }
+    .gnav__in { max-width:var(--max-w); margin:0 auto; padding:0 var(--sp-xl);
+                height:100%; display:flex; align-items:center; gap:var(--sp-md); }
+    .gnav__logo { display:flex; align-items:center; gap:var(--sp-sm);
+                  color:#fff; font-weight:700; flex-shrink:0; }
+    .err-badge { width:34px; height:34px; border:2px solid rgba(255,255,255,.5);
+                 border-radius:50%; display:flex; align-items:center; justify-content:center;
+                 font-size:.7rem; font-weight:700; color:#fff; flex-shrink:0; letter-spacing:.04em; }
+    .gnav__links { display:flex; align-items:center; gap:2px; flex:1; }
+    .gnav__link { color:var(--c-nav-text); font-size:.7rem; font-weight:500;
+                  padding:4px 9px; border-radius:var(--r-sm); text-transform:uppercase;
+                  letter-spacing:.06em; white-space:nowrap; display:flex; align-items:center; gap:3px; }
+    .gnav__link:hover { background:rgba(255,255,255,.1); }
+    .gnav__link.is-active { background:rgba(255,255,255,.15); color:#fff; }
+    .gnav__right { display:flex; align-items:center; gap:var(--sp-sm); margin-left:auto; }
+    .btn-login { background:rgba(255,255,255,.1); color:#fff; border:1px solid rgba(255,255,255,.2);
+                 padding:5px 14px; border-radius:var(--r-sm); font-size:.75rem; font-weight:500; }
+    .btn-login:hover { background:rgba(255,255,255,.18); }
+    .lang-btn { color:rgba(255,255,255,.75); font-size:.75rem; font-weight:600;
+                letter-spacing:.06em; padding:4px 6px; border-radius:var(--r-sm); }
+    .lang-btn:hover { color:#fff; background:rgba(255,255,255,.08); }
+    .weather { display:flex; align-items:center; gap:4px; font-size:.75rem;
+               color:rgba(255,255,255,.65); padding:0 var(--sp-sm); }
+    .weather strong { color:#fff; }
+
+    /* ── PORTAL NAV ─────────────────────────────────────────────── */
+    .pnav { background:var(--c-bg); border-bottom:3px solid var(--accent);
+            position:sticky; top:var(--nav-h); z-index:199;
+            box-shadow:0 2px 8px rgba(0,0,0,.06); }
+    .pnav__in { max-width:var(--max-w); margin:0 auto; padding:0 var(--sp-xl);
+                height:var(--pnav-h); display:flex; align-items:center; gap:var(--sp-xl); }
+    .pnav__brand { flex-shrink:0; }
+    .pnav__brand-name { font-size:1.375rem; font-weight:700; color:var(--accent);
+                        letter-spacing:-.02em; line-height:1; }
+    .pnav__brand-domain { font-size:.75rem; color:var(--c-text-2); font-weight:400; }
+    .pnav__links { display:flex; align-items:center; gap:2px; flex:1;
+                   overflow-x:auto; scrollbar-width:none; }
+    .pnav__links::-webkit-scrollbar { display:none; }
+    .pnav__link { color:var(--c-text); font-size:.875rem; font-weight:500;
+                  padding:6px 12px; border-radius:var(--r-sm); white-space:nowrap;
+                  position:relative; cursor:pointer; }
+    .pnav__link:hover { background:var(--c-surface); }
+    .pnav__link.is-active { color:var(--accent); font-weight:700; }
+    .pnav__link.is-active::after { content:''; position:absolute; bottom:-16px;
+                                   left:0; right:0; height:3px; background:var(--accent); }
+    .pnav__search { display:flex; align-items:center; gap:0; flex-shrink:0; }
+    .search-box { display:flex; align-items:center; }
+    .search-box input { border:1px solid var(--c-border); border-right:none;
+                        border-radius:var(--r-sm) 0 0 var(--r-sm);
+                        padding:6px 12px; font-size:.875rem; font-family:var(--f-main);
+                        background:var(--c-surface); color:var(--c-text); width:190px; }
+    .search-box input:focus { outline:none; border-color:var(--accent);
+                              background:var(--c-bg);
+                              box-shadow:0 0 0 3px rgba(200,39,30,.12); }
+    .search-box button { border:1px solid var(--c-border); border-left:none;
+                         border-radius:0 var(--r-sm) var(--r-sm) 0;
+                         padding:6px 12px; background:var(--c-surface);
+                         color:var(--c-text-2); font-size:.875rem; cursor:pointer; }
+    .search-box button:hover { background:var(--c-fill); color:var(--c-text); }
+
+    /* ── LAYOUT HELPERS ─────────────────────────────────────────── */
+    .wrap { max-width:var(--max-w); margin:0 auto; padding:0 var(--sp-xl); }
+    .page { display:none; }
+    .page.is-active { display:block; }
+
+    /* ── BREAKING NEWS (WCAG aria-live) ─────────────────────────── */
+    .breaking { background:var(--c-uudised); padding:var(--sp-sm) 0; }
+    .breaking__in { display:flex; align-items:center; gap:var(--sp-md); }
+    .breaking__label { font-family:var(--f-cat); font-size:.65rem; font-weight:700;
+                       letter-spacing:.08em; text-transform:uppercase; color:#fff;
+                       background:rgba(0,0,0,.2); padding:2px 8px; border-radius:var(--r-sm);
+                       white-space:nowrap; flex-shrink:0; }
+    .breaking__text { font-size:.875rem; color:#fff; font-weight:500; }
+    .breaking__text a { color:#fff; text-decoration:underline; text-underline-offset:2px; }
+
+    /* ── HERO ────────────────────────────────────────────────────── */
+    .hero { padding:var(--sp-xl) 0; }
+    .hero__grid { display:grid; grid-template-columns:1fr 340px; gap:var(--sp-lg); }
+    .hero__main { grid-row:1/3; }
+    .hero__card { position:relative; border-radius:var(--r-lg); overflow:hidden;
+                  aspect-ratio:16/9; background:var(--c-fill); display:block; }
+    .hero__card img { width:100%; height:100%; }
+    .hero__overlay { position:absolute; bottom:0; left:0; right:0;
+                     padding:var(--sp-2xl) var(--sp-xl) var(--sp-xl);
+                     background:linear-gradient(transparent,rgba(0,0,0,.82)); color:#fff; }
+    .hero__cat { display:inline-flex; font-family:var(--f-cat); font-size:.65rem; font-weight:700;
+                 letter-spacing:.07em; text-transform:uppercase; background:var(--accent);
+                 color:#fff; padding:3px 8px; border-radius:var(--r-sm); margin-bottom:var(--sp-sm); }
+    .hero__title { font-size:clamp(1.125rem,2vw,1.875rem); font-weight:700; line-height:1.2;
+                   color:#fff; margin-bottom:var(--sp-sm); }
+    .hero__meta { font-size:.8125rem; color:rgba(255,255,255,.7); }
+    .hero__sec { display:flex; flex-direction:column; gap:var(--sp-lg); }
+    .sec-card { display:grid; grid-template-columns:130px 1fr; gap:var(--sp-md);
+                align-items:start; cursor:pointer; }
+    .sec-card__img { border-radius:var(--r-md); aspect-ratio:16/9; overflow:hidden;
+                     background:var(--c-fill); flex-shrink:0; }
+    .sec-card__img img { width:100%; height:100%; }
+    .sec-card__cat { font-family:var(--f-cat); font-size:.62rem; font-weight:700;
+                     letter-spacing:.07em; text-transform:uppercase; color:var(--accent); }
+    .sec-card__title { font-size:.9375rem; font-weight:600; line-height:1.3;
+                       color:var(--c-text); margin-top:3px; }
+    .sec-card:hover .sec-card__title { color:var(--accent); }
+    .sec-card__meta { font-size:.75rem; color:var(--c-text-2); margin-top:3px; }
+
+    /* ── SECTION HEADER ─────────────────────────────────────────── */
+    .sh { display:flex; align-items:center; justify-content:space-between;
+          margin-bottom:var(--sp-lg); padding-bottom:var(--sp-md);
+          border-bottom:2px solid var(--c-fill); }
+    .sh__title { font-size:1.0625rem; font-weight:700; display:flex;
+                 align-items:center; gap:var(--sp-sm); }
+    .sh__title::before { content:''; width:4px; height:18px; background:var(--accent);
+                         border-radius:2px; flex-shrink:0; }
+    .sh__more { font-size:.8125rem; font-weight:500; color:var(--accent); cursor:pointer; }
+    .sh__more:hover { text-decoration:underline; }
+
+    /* ── NEWS CARDS ─────────────────────────────────────────────── */
+    .news-section { padding:var(--sp-xl) 0; }
+    .news-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:var(--sp-lg); }
+    .news-card { cursor:pointer; }
+    .news-card__img { border-radius:var(--r-md); aspect-ratio:16/9; overflow:hidden;
+                      background:var(--c-fill); position:relative; margin-bottom:var(--sp-sm); }
+    .news-card__img img { width:100%; height:100%; }
+    .news-card__badge { position:absolute; top:var(--sp-sm); left:var(--sp-sm);
+                        font-family:var(--f-cat); font-size:.6rem; font-weight:700;
+                        letter-spacing:.07em; text-transform:uppercase;
+                        padding:2px 7px; border-radius:var(--r-sm); }
+    .badge-live { background:var(--c-uudised); color:#fff; display:flex;
+                  align-items:center; gap:4px; }
+    .badge-live::before { content:''; width:6px; height:6px; border-radius:50%;
+                          background:#fff; animation:pulse 1.5s infinite; flex-shrink:0; }
+    .badge-video { background:rgba(0,0,0,.65); color:#fff; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+    .news-card__cat { font-family:var(--f-cat); font-size:.62rem; font-weight:700;
+                      letter-spacing:.07em; text-transform:uppercase; color:var(--accent); }
+    .news-card__title { font-size:.9375rem; font-weight:600; line-height:1.35;
+                        color:var(--c-text); margin-top:4px; }
+    .news-card:hover .news-card__title { color:var(--accent); }
+    .news-card__meta { font-size:.75rem; color:var(--c-text-2); margin-top:4px; }
+
+    /* ── FEATURED SECTION (bg surface) ─────────────────────────── */
+    .feat-section { padding:var(--sp-xl) 0; background:var(--c-surface); }
+    .feat-grid { display:grid; grid-template-columns:2fr 1fr 1fr; gap:var(--sp-lg); }
+    .feat-big { border-radius:var(--r-lg); overflow:hidden; aspect-ratio:4/3;
+                background:var(--c-fill); position:relative; cursor:pointer; }
+    .feat-big img { width:100%; height:100%; }
+    .feat-big__over { position:absolute; bottom:0; left:0; right:0;
+                      padding:var(--sp-xl) var(--sp-lg) var(--sp-lg);
+                      background:linear-gradient(transparent,rgba(0,0,0,.8)); color:#fff; }
+    .feat-big__cat { font-family:var(--f-cat); font-size:.62rem; font-weight:700;
+                     letter-spacing:.07em; text-transform:uppercase; color:rgba(255,255,255,.8);
+                     margin-bottom:var(--sp-sm); }
+    .feat-big__title { font-size:1.0625rem; font-weight:700; line-height:1.25; }
+    .feat-col { display:flex; flex-direction:column; gap:var(--sp-md); }
+    .feat-item { display:flex; gap:var(--sp-md); align-items:start; cursor:pointer; }
+    .feat-item__img { width:76px; flex-shrink:0; border-radius:var(--r-sm);
+                      aspect-ratio:4/3; overflow:hidden; background:var(--c-fill); }
+    .feat-item__img img { width:100%; height:100%; }
+    .feat-item__cat { font-family:var(--f-cat); font-size:.6rem; font-weight:700;
+                      letter-spacing:.07em; text-transform:uppercase; color:var(--c-text-2); }
+    .feat-item__title { font-size:.875rem; font-weight:600; line-height:1.3;
+                        color:var(--c-text); margin-top:2px; }
+    .feat-item:hover .feat-item__title { color:var(--accent); }
+    .feat-item__meta { font-size:.72rem; color:var(--c-text-2); margin-top:2px; }
+
+    /* ── TWO-COLUMN LAYOUT ───────────────────────────────────────── */
+    .two-col { display:grid; grid-template-columns:1fr 300px; gap:var(--sp-2xl);
+               padding:var(--sp-xl) 0; }
+    .sidebar-widget { background:var(--c-surface); border-radius:var(--r-lg);
+                      padding:var(--sp-lg); margin-bottom:var(--sp-lg); }
+    .sidebar-widget__title { font-family:var(--f-cat); font-size:.72rem; font-weight:700;
+                              letter-spacing:.06em; text-transform:uppercase; color:var(--c-text-2);
+                              margin-bottom:var(--sp-md); }
+    .tag-cloud { display:flex; flex-wrap:wrap; gap:var(--sp-sm); }
+    .tag { display:inline-block; padding:4px 10px; background:var(--c-bg);
+           border:1px solid var(--c-border); border-radius:100px; font-size:.8125rem;
+           color:var(--c-text); cursor:pointer; }
+    .tag:hover { border-color:var(--accent); color:var(--accent); }
+    .most-read li { padding:var(--sp-sm) 0; border-bottom:1px solid var(--c-border);
+                    font-size:.875rem; font-weight:500; display:flex; gap:var(--sp-sm);
+                    align-items:start; cursor:pointer; line-height:1.3; }
+    .most-read li:hover { color:var(--accent); }
+    .most-read li:last-child { border-bottom:none; }
+    .most-read__num { font-family:var(--f-cat); font-size:.8rem; font-weight:700;
+                      color:var(--c-fill); flex-shrink:0; width:20px; }
+
+    /* ── SECTION PAGE HERO ───────────────────────────────────────── */
+    .sph { background:linear-gradient(135deg,#1b1b1b,#2c2c2c); padding:var(--sp-2xl) 0; }
+    .sph__in { display:flex; align-items:center; justify-content:space-between; }
+    .sph__title { font-size:2rem; font-weight:700; color:#fff;
+                  display:flex; align-items:center; gap:var(--sp-md); }
+    .sph__dot { width:12px; height:12px; border-radius:50%; background:var(--accent); flex-shrink:0; }
+    .sph__desc { font-size:.875rem; color:rgba(255,255,255,.55); margin-top:var(--sp-xs); }
+    .topic-filters { display:flex; gap:var(--sp-sm); flex-wrap:wrap; padding:var(--sp-lg) 0; }
+    .tf { padding:5px 14px; border:1px solid var(--c-border); border-radius:100px;
+          font-size:.8125rem; font-weight:500; cursor:pointer;
+          background:var(--c-bg); color:var(--c-text); }
+    .tf:hover { border-color:var(--accent); color:var(--accent); }
+    .tf.is-active { background:var(--accent); border-color:var(--accent); color:#fff; }
+
+    /* ── ARTICLE PAGE ────────────────────────────────────────────── */
+    .article-wrap { max-width:840px; margin:0 auto; padding:var(--sp-2xl) var(--sp-xl); }
+    .breadcrumb { display:flex; align-items:center; gap:var(--sp-sm); margin-bottom:var(--sp-xl);
+                  font-size:.8125rem; color:var(--c-text-2); }
+    .breadcrumb a { color:var(--accent); }
+    .breadcrumb a:hover { text-decoration:underline; }
+    .breadcrumb__sep { color:var(--c-fill); }
+    .art-cat { display:inline-flex; font-family:var(--f-cat); font-size:.68rem; font-weight:700;
+               letter-spacing:.07em; text-transform:uppercase; background:var(--accent);
+               color:#fff; padding:4px 10px; border-radius:var(--r-sm); margin-bottom:var(--sp-md); }
+    .art-title { font-size:clamp(1.5rem,3vw,2.25rem); font-weight:700; line-height:1.15;
+                 margin-bottom:var(--sp-lg); }
+    .art-lead { font-size:1.0625rem; line-height:1.65; color:var(--c-text);
+                border-left:3px solid var(--accent); padding-left:var(--sp-lg);
+                margin-bottom:var(--sp-xl); }
+    .art-meta { display:flex; align-items:center; gap:var(--sp-lg); padding:var(--sp-md) 0;
+                border-top:1px solid var(--c-border); border-bottom:1px solid var(--c-border);
+                margin-bottom:var(--sp-xl); flex-wrap:wrap; }
+    .art-meta__author { display:flex; align-items:center; gap:var(--sp-sm); }
+    .avatar { width:34px; height:34px; border-radius:50%; background:var(--c-fill);
+              display:flex; align-items:center; justify-content:center;
+              font-size:.75rem; font-weight:700; color:var(--c-text-2); flex-shrink:0; }
+    .art-meta__name { font-size:.875rem; font-weight:600; }
+    .art-meta__date { font-size:.8125rem; color:var(--c-text-2); }
+    .art-meta__right { margin-left:auto; display:flex; gap:var(--sp-sm); }
+    .share-btn { display:flex; align-items:center; gap:5px; padding:5px 12px;
+                 border:1px solid var(--c-border); border-radius:var(--r-sm);
+                 font-size:.8125rem; color:var(--c-text); background:var(--c-bg); }
+    .share-btn:hover { background:var(--c-surface); }
+    .art-img { width:100%; aspect-ratio:16/9; border-radius:var(--r-lg);
+               overflow:hidden; background:var(--c-fill); margin-bottom:var(--sp-sm); }
+    .art-img img { width:100%; height:100%; }
+    .art-caption { font-size:.75rem; color:var(--c-text-2); font-style:italic; margin-bottom:var(--sp-xl); }
+    .art-body { font-size:1rem; line-height:1.75; color:var(--c-text); }
+    .art-body p { margin-bottom:var(--sp-xl); }
+    .art-body h2 { font-size:1.375rem; font-weight:700; line-height:1.3;
+                   margin:var(--sp-2xl) 0 var(--sp-md); }
+    .art-body blockquote { margin:var(--sp-xl) 0; padding:var(--sp-lg) var(--sp-xl);
+                           background:var(--c-surface); border-left:4px solid var(--accent);
+                           border-radius:0 var(--r-md) var(--r-md) 0;
+                           font-size:1.0625rem; font-style:italic; line-height:1.65; }
+    .art-tags { display:flex; flex-wrap:wrap; gap:var(--sp-sm);
+                margin-top:var(--sp-2xl); padding-top:var(--sp-xl);
+                border-top:1px solid var(--c-border); }
+    .art-tag { display:inline-block; padding:5px 12px; background:var(--c-surface);
+               border:1px solid var(--c-border); border-radius:100px;
+               font-size:.8125rem; color:var(--c-text); cursor:pointer; }
+    .art-tag:hover { color:var(--accent); border-color:var(--accent); }
+    .related { margin-top:var(--sp-3xl); padding-top:var(--sp-xl);
+               border-top:2px solid var(--c-fill); }
+    .related__title { font-size:1.0625rem; font-weight:700; margin-bottom:var(--sp-xl); }
+    .related-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-lg); }
+
+    /* ── SEARCH PAGE ─────────────────────────────────────────────── */
+    .search-hero { background:var(--c-surface); padding:var(--sp-2xl) 0; }
+    .search-hero h1 { font-size:1.5rem; font-weight:700; margin-bottom:var(--sp-lg); }
+    .search-form-big { display:flex; gap:0; max-width:600px; }
+    .search-form-big input { flex:1; border:2px solid var(--c-fill); border-right:none;
+                             border-radius:var(--r-md) 0 0 var(--r-md); padding:11px 16px;
+                             font-size:1rem; font-family:var(--f-main); color:var(--c-text);
+                             background:var(--c-bg); }
+    .search-form-big input:focus { outline:none; border-color:var(--accent); }
+    .search-form-big button { background:var(--accent); color:#fff; border:none;
+                              border-radius:0 var(--r-md) var(--r-md) 0;
+                              padding:11px 24px; font-size:.9375rem; font-weight:600; }
+    .search-results { padding:var(--sp-xl) 0; }
+    .search-results h2 { font-size:1rem; color:var(--c-text-2); margin-bottom:var(--sp-xl); }
+
+    /* ── FOOTER ──────────────────────────────────────────────────── */
+    footer { background:var(--c-nav-bg); color:rgba(255,255,255,.7);
+             padding:var(--sp-3xl) 0 var(--sp-xl); margin-top:var(--sp-3xl); }
+    .footer__top { display:grid; grid-template-columns:180px repeat(4,1fr);
+                   gap:var(--sp-2xl); padding-bottom:var(--sp-2xl);
+                   border-bottom:1px solid rgba(255,255,255,.1); margin-bottom:var(--sp-xl); }
+    .footer__brand .err-badge { width:42px; height:42px; font-size:.8rem; margin-bottom:var(--sp-md); }
+    .footer__brand-name { font-weight:700; color:#fff; font-size:.875rem; }
+    .footer__brand-sub { font-size:.75rem; color:rgba(255,255,255,.4); margin-top:3px; }
+    .footer__col-h { font-family:var(--f-cat); font-size:.68rem; font-weight:700;
+                     letter-spacing:.07em; text-transform:uppercase; color:rgba(255,255,255,.4);
+                     margin-bottom:var(--sp-md); }
+    .footer__links { display:flex; flex-direction:column; gap:var(--sp-sm); }
+    .footer__link { font-size:.875rem; color:rgba(255,255,255,.7); cursor:pointer; }
+    .footer__link:hover { color:#fff; }
+    .footer__bottom { display:flex; align-items:center; justify-content:space-between;
+                      font-size:.75rem; color:rgba(255,255,255,.35); }
+    .footer__social { display:flex; gap:var(--sp-sm); }
+    .soc { width:30px; height:30px; border-radius:50%; background:rgba(255,255,255,.08);
+           display:flex; align-items:center; justify-content:center;
+           font-size:.7rem; color:rgba(255,255,255,.65); cursor:pointer; }
+    .soc:hover { background:rgba(255,255,255,.15); color:#fff; }
+
+    /* ── RESPONSIVE ──────────────────────────────────────────────── */
+    @media (max-width:1024px) {
+      .news-grid { grid-template-columns:repeat(2,1fr); }
+      .hero__grid { grid-template-columns:1fr; }
+      .hero__main { grid-row:1; }
+      .hero__sec { grid-row:2; display:grid; grid-template-columns:repeat(2,1fr); }
+      .feat-grid { grid-template-columns:1fr 1fr; }
+      .footer__top { grid-template-columns:1fr 1fr; }
+      .two-col { grid-template-columns:1fr; }
+      .related-grid { grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width:640px) {
+      :root { --sp-xl:16px; --sp-2xl:24px; }
+      .news-grid { grid-template-columns:1fr; }
+      .gnav__links { display:none; }
+      .search-box input { width:120px; }
+      .hero__sec { grid-template-columns:1fr; }
+      .feat-grid { grid-template-columns:1fr; }
+      .footer__top { grid-template-columns:1fr; }
+      .related-grid { grid-template-columns:1fr; }
+      .two-col { grid-template-columns:1fr; }
+    }
+    @media (max-width:320px) {
+      .wrap { padding:0 var(--sp-sm); }
+      .pnav__in { padding:0 var(--sp-sm); }
+    }
+    @media print {
+      .gnav, .pnav, footer, .skip-link { display:none; }
+    }
+</style>
+</head>
+<body>
+  <!-- Skip navigation (WCAG 2.4.1) -->
+  <a href="#main-content" class="skip-link">Mine põhisisu juurde</a>
+  <!-- Global ERR navigation (WCAG landmark: banner) -->
+  <header class="gnav" role="banner">
+    <div class="gnav__in">
+      <a href="#" class="gnav__logo" aria-label="ERR avaleht" onclick="navigate('home');return false;">
+        <div class="err-badge" aria-hidden="true">E/R</div>
+      </a>
+      <nav class="gnav__links" aria-label="ERR portaalid">
+        <a href="#" class="gnav__link is-active" onclick="navigate('home');return false;" aria-current="page">Uudised ▾</a>
+        <a href="#" class="gnav__link" aria-label="ERR TV">TV ▾</a>
+        <a href="#" class="gnav__link" aria-label="ERR Raadio">Raadio ▾</a>
+        <a href="#" class="gnav__link" aria-label="Jupiter VOD">Jupiter ▾</a>
+        <a href="#" class="gnav__link" aria-label="ERR Lasteekraan">Lasteekraan</a>
+        <a href="#" class="gnav__link" aria-label="ERR Arhiiv">Arhiiv</a>
+      </nav>
+      <div class="gnav__right">
+        <div class="weather" aria-label="Tallinn, ilm">🌥 <strong>+4°</strong> Tallinn</div>
+        <button class="btn-login" aria-label="Logi ERR kontole sisse">Logi sisse</button>
+        <button class="lang-btn" aria-label="Vahetada keelt – praegu eesti keel">EST ▾</button>
+      </div>
+    </div>
+  </header>
+  <!-- Portal navigation -->
+  <div class="pnav" id="portal-nav">
+    <div class="pnav__in wrap">
+      <div class="pnav__brand">
+        <div class="pnav__brand-name" id="portal-brand-name">ERR Uudised</div>
+        <div class="pnav__brand-domain" id="portal-brand-domain">err.ee</div>
+      </div>
+      <nav class="pnav__links" aria-label="Uudiste rubriigid" id="portal-links">
+        <a href="#" class="pnav__link is-active" id="nav-home"    onclick="navigate('home');return false;"     aria-current="page">Viimased</a>
+        <a href="#" class="pnav__link"            id="nav-sport"   onclick="navigate('sport');return false;"    >Sport</a>
+        <a href="#" class="pnav__link"            id="nav-kultuur" onclick="navigate('kultuur');return false;"  >Kultuur</a>
+        <a href="#" class="pnav__link"            id="nav-eeter"   onclick="navigate('eeter');return false;"    >Eeter</a>
+        <a href="#" class="pnav__link"            id="nav-novaator"onclick="navigate('novaator');return false;" >Novaator</a>
+        <a href="#" class="pnav__link"            id="nav-info"    onclick="navigate('info');return false;"     >Info</a>
+      </nav>
+      <div class="pnav__search">
+        <form class="search-box" role="search" aria-label="Artiklite otsing" onsubmit="navigate('search');return false;">
+          <label for="search-input" class="sr-only">Otsi uudiseid</label>
+          <input id="search-input" type="search" placeholder="Otsi..." aria-label="Otsingusõna">
+          <button type="submit" aria-label="Käivita otsing">🔍</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <main id="main-content" tabindex="-1">
+
+    <!-- ═══════════════════ HOME PAGE ═══════════════════ -->
+    <div id="page-home" class="page is-active" aria-label="ERR Uudised avaleht">
+
+      <!-- Breaking news (WCAG aria-live="polite") -->
+      <div class="breaking" role="alert" aria-live="polite" aria-atomic="true">
+        <div class="breaking__in wrap">
+          <span class="breaking__label">Otse</span>
+          <p class="breaking__text">
+            <a href="#" onclick="navigate('article');return false;">
+              Riigikogu hääletab riigieelarve muudatusettepanekute üle – vaata otseülekannet
+            </a>
+          </p>
+        </div>
+      </div>
+
+      <!-- Hero (WCAG: headings structure, alt text on images) -->
+      <section class="hero" aria-label="Peamised uudised">
+        <div class="hero__grid wrap">
+          <!-- Main hero article -->
+          <div class="hero__main">
+            <a class="hero__card" href="#" onclick="navigate('article');return false;"
+               aria-label="Loe artiklit: Eesti võtab üle NATO küberkaitsekeskuse eesistujakoha">
+              <img src="https://picsum.photos/seed/est-hero1/1200/675"
+                   alt="NATO küberkaitsekeskus CCDCOE hoone Tallinnas" loading="eager">
+              <div class="hero__overlay">
+                <span class="hero__cat">Eesti</span>
+                <h2 class="hero__title">Eesti võtab üle NATO küberkaitsekeskuse eesistujakoha</h2>
+                <p class="hero__meta">13. märts 2025 · 3 min lugemist</p>
+              </div>
+            </a>
+          </div>
+          <!-- Secondary articles -->
+          <div class="hero__sec">
+            <article class="sec-card" onclick="navigate('article');" tabindex="0"
+                     aria-label="Euroopa Komisjon kinnitas uue digitaalinvesteeringute paketi">
+              <div class="sec-card__img">
+                <img src="https://picsum.photos/seed/est-h2/400/225" alt="Euroopa Komisjoni hoone Brüsselis" loading="lazy">
+              </div>
+              <div>
+                <p class="sec-card__cat">Euroopa</p>
+                <h3 class="sec-card__title">Euroopa Komisjon kinnitas uue digitaalinvesteeringute paketi</h3>
+                <p class="sec-card__meta">2 tundi tagasi</p>
+              </div>
+            </article>
+            <article class="sec-card" onclick="navigate('article');" tabindex="0"
+                     aria-label="Tallinn avab suvel 30 kilomeetrit uusi rattaradu">
+              <div class="sec-card__img">
+                <img src="https://picsum.photos/seed/est-h3/400/225" alt="Rattarada Tallinna kesklinna tänaval" loading="lazy">
+              </div>
+              <div>
+                <p class="sec-card__cat">Tallinn</p>
+                <h3 class="sec-card__title">Tallinn avab suvel 30 kilomeetrit uusi rattaradu</h3>
+                <p class="sec-card__meta">4 tundi tagasi</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Latest news grid -->
+      <section class="news-section" aria-labelledby="latest-heading">
+        <div class="wrap">
+          <div class="sh">
+            <h2 class="sh__title" id="latest-heading">Viimased uudised</h2>
+            <a href="#" class="sh__more" aria-label="Kõik viimased uudised">Kõik uudised →</a>
+          </div>
+          <div class="news-grid" role="list">
+            <article class="news-card" onclick="navigate('article');" tabindex="0" role="listitem">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/n1/400/225" alt="Rahandusministeeriumi hoone" loading="lazy">
+              </div>
+              <p class="news-card__cat">Majandus</p>
+              <h3 class="news-card__title">Rahandusministeerium: eelarve täitmine ületab prognoose 4%</h3>
+              <p class="news-card__meta">1 tund tagasi</p>
+            </article>
+            <article class="news-card" onclick="navigate('article');" tabindex="0" role="listitem">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/n2/400/225" alt="Mets põlemas" loading="lazy">
+                <span class="news-card__badge badge-video" aria-label="Videouudis">▶ Video</span>
+              </div>
+              <p class="news-card__cat">Keskkond</p>
+              <h3 class="news-card__title">Keskkonnaamet hoiatab varasest tulekahjuohust metsades</h3>
+              <p class="news-card__meta">2 tundi tagasi</p>
+            </article>
+            <article class="news-card" onclick="navigate('article');" tabindex="0" role="listitem">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/n3/400/225" alt="Koolilapsed klassiruumis" loading="lazy">
+              </div>
+              <p class="news-card__cat">Haridus</p>
+              <h3 class="news-card__title">Haridusreform: gümnaasiumi lõpueksamid muutuvad 2026</h3>
+              <p class="news-card__meta">3 tundi tagasi</p>
+            </article>
+            <article class="news-card" onclick="navigate('article');" tabindex="0" role="listitem">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/n4/400/225" alt="Ukraina lipp" loading="lazy">
+              </div>
+              <p class="news-card__cat">Maailm</p>
+              <h3 class="news-card__title">Eesti suursaatkond Kiievis jätkab täismahus tööd</h3>
+              <p class="news-card__meta">4 tundi tagasi</p>
+            </article>
+            <article class="news-card" onclick="navigate('article');" tabindex="0" role="listitem">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/n5/400/225" alt="Lennukit sihtrajal" loading="lazy">
+                <span class="news-card__badge badge-live" aria-label="Otseülekanne käib">Otse</span>
+              </div>
+              <p class="news-card__cat">Transport</p>
+              <h3 class="news-card__title">Tallinna lennujaam avab uued suvelennud kaheksasse linna</h3>
+              <p class="news-card__meta">5 tundi tagasi</p>
+            </article>
+            <article class="news-card" onclick="navigate('article');" tabindex="0" role="listitem">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/n6/400/225" alt="Tartu kesklinn" loading="lazy">
+              </div>
+              <p class="news-card__cat">Tartu</p>
+              <h3 class="news-card__title">Tartus avatakse uue põlvkonna multifunktsionaalne tervisekeskus</h3>
+              <p class="news-card__meta">6 tundi tagasi</p>
+            </article>
+            <article class="news-card" onclick="navigate('article');" tabindex="0" role="listitem">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/n7/400/225" alt="Euroopa Liidu lipp" loading="lazy">
+              </div>
+              <p class="news-card__cat">Euroopa</p>
+              <h3 class="news-card__title">EL kliimakava 2040 tekitab Eesti tootjates tõsiseid küsimusi</h3>
+              <p class="news-card__meta">Eile kell 21:15</p>
+            </article>
+            <article class="news-card" onclick="navigate('article');" tabindex="0" role="listitem">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/n8/400/225" alt="Startup kontor" loading="lazy">
+                <span class="news-card__badge badge-video" aria-label="Videouudis">▶ Video</span>
+              </div>
+              <p class="news-card__cat">Majandus</p>
+              <h3 class="news-card__title">Eesti iduettevõtted tõmbavad rekordiliselt väliskapitali</h3>
+              <p class="news-card__meta">Eile kell 18:40</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Sport preview -->
+      <section class="feat-section" aria-labelledby="sport-prev-heading">
+        <div class="wrap">
+          <div class="sh">
+            <h2 class="sh__title" id="sport-prev-heading">
+              <span style="color:var(--c-sport)">Sport</span>
+            </h2>
+            <a href="#" class="sh__more" style="color:var(--c-sport)"
+               onclick="navigate('sport');return false;" aria-label="Kõik spordiuudised">Spordi rubriik →</a>
+          </div>
+          <div class="feat-grid">
+            <article class="feat-big" onclick="navigate('article');" tabindex="0"
+                     aria-label="Flora kindlustas Meistriliigas liidrikoha">
+              <img src="https://picsum.photos/seed/s1/800/600" alt="Jalgpallurid mängimas Lilleküla staadionil" loading="lazy">
+              <div class="feat-big__over">
+                <p class="feat-big__cat">Jalgpall</p>
+                <h3 class="feat-big__title">Flora kindlustas Meistriliigas liidrikoha, Levadia jääb 5 punktiga maha</h3>
+              </div>
+            </article>
+            <div class="feat-col">
+              <article class="feat-item" onclick="navigate('article');" tabindex="0"
+                       aria-label="Eesti korvpallikoondis alustab EM-valikmänge">
+                <div class="feat-item__img">
+                  <img src="https://picsum.photos/seed/s2/200/150" alt="Korvpallurid mängimas" loading="lazy">
+                </div>
+                <div>
+                  <p class="feat-item__cat">Korvpall</p>
+                  <h3 class="feat-item__title">Korvpallikoondis alustab EM-valikmänge Saksamaa vastu</h3>
+                  <p class="feat-item__meta">2 tundi tagasi</p>
+                </div>
+              </article>
+              <article class="feat-item" onclick="navigate('article');" tabindex="0"
+                       aria-label="Eesti kergejõustiku MM-medalid">
+                <div class="feat-item__img">
+                  <img src="https://picsum.photos/seed/s3/200/150" alt="Kergejõustiku võistlused" loading="lazy">
+                </div>
+                <div>
+                  <p class="feat-item__cat">Kergejõustik</p>
+                  <h3 class="feat-item__title">Eesti kergejõustik saavutas kaks medalit MM-etapil Glasgow's</h3>
+                  <p class="feat-item__meta">4 tundi tagasi</p>
+                </div>
+              </article>
+              <article class="feat-item" onclick="navigate('article');" tabindex="0"
+                       aria-label="Männiku ralli Eesti võit">
+                <div class="feat-item__img">
+                  <img src="https://picsum.photos/seed/s4/200/150" alt="Ralliauто" loading="lazy">
+                </div>
+                <div>
+                  <p class="feat-item__cat">Autosport</p>
+                  <h3 class="feat-item__title">Männiku ralli: noor eestlane triumfeerib koduvõistlusel</h3>
+                  <p class="feat-item__meta">5 tundi tagasi</p>
+                </div>
+              </article>
+            </div>
+            <div class="feat-col">
+              <article class="feat-item" onclick="navigate('article');" tabindex="0"
+                       aria-label="Kontaveit: minu karjäär oli unistus">
+                <div class="feat-item__img">
+                  <img src="https://picsum.photos/seed/s5/200/150" alt="Tennis" loading="lazy">
+                </div>
+                <div>
+                  <p class="feat-item__cat">Tennis</p>
+                  <h3 class="feat-item__title">Kontaveit: minu karjäär oli unistuste täitumine</h3>
+                  <p class="feat-item__meta">Eile</p>
+                </div>
+              </article>
+              <article class="feat-item" onclick="navigate('article');" tabindex="0"
+                       aria-label="Suusatajad maailmakarikavõistlustel">
+                <div class="feat-item__img">
+                  <img src="https://picsum.photos/seed/s6/200/150" alt="Murdmaasuusataja" loading="lazy">
+                </div>
+                <div>
+                  <p class="feat-item__cat">Suusatamine</p>
+                  <h3 class="feat-item__title">Eesti suusatajad saavutasid maailmakarika etapil tugeva koha</h3>
+                  <p class="feat-item__meta">Eile kell 20:10</p>
+                </div>
+              </article>
+              <article class="feat-item" onclick="navigate('article');" tabindex="0"
+                       aria-label="ERR Sport otseülekanne">
+                <div class="feat-item__img">
+                  <img src="https://picsum.photos/seed/s7/200/150" alt="Sport stuudio" loading="lazy">
+                </div>
+                <div>
+                  <p class="feat-item__cat" style="color:var(--c-uudised)">Otse täna 19:00</p>
+                  <h3 class="feat-item__title">ERR Sport: Balti liiga kohtumiste otseülekanne</h3>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kultuur preview -->
+      <section class="news-section" aria-labelledby="kult-prev-heading">
+        <div class="wrap">
+          <div class="sh">
+            <h2 class="sh__title" id="kult-prev-heading">
+              <span style="color:var(--c-kultuur)">Kultuur</span>
+            </h2>
+            <a href="#" class="sh__more" style="color:var(--c-kultuur)"
+               onclick="navigate('kultuur');return false;" aria-label="Kõik kultuuriuudised">Kultuuri rubriik →</a>
+          </div>
+          <div class="news-grid">
+            <article class="news-card" onclick="navigate('article');" tabindex="0">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/k1/400/225" alt="Teatrilava" loading="lazy">
+              </div>
+              <p class="news-card__cat" style="color:var(--c-kultuur)">Teater</p>
+              <h3 class="news-card__title">Endla teater avab uue hooaja pidulike etendustega</h3>
+              <p class="news-card__meta">3 tundi tagasi</p>
+            </article>
+            <article class="news-card" onclick="navigate('article');" tabindex="0">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/k2/400/225" alt="Kontserdisaal" loading="lazy">
+                <span class="news-card__badge badge-video" aria-label="Videouudis">▶ Video</span>
+              </div>
+              <p class="news-card__cat" style="color:var(--c-kultuur)">Muusika</p>
+              <h3 class="news-card__title">Eesti Rahvusooper esitleb Wagneri suurteost „Lendav hollandlane"</h3>
+              <p class="news-card__meta">5 tundi tagasi</p>
+            </article>
+            <article class="news-card" onclick="navigate('article');" tabindex="0">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/k3/400/225" alt="Filmiplakat" loading="lazy">
+              </div>
+              <p class="news-card__cat" style="color:var(--c-kultuur)">Film</p>
+              <h3 class="news-card__title">Eesti film „Talvine vaikelu" läheb Cannes'i filmifestivalile</h3>
+              <p class="news-card__meta">Eile</p>
+            </article>
+            <article class="news-card" onclick="navigate('article');" tabindex="0">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/k4/400/225" alt="Raamat" loading="lazy">
+              </div>
+              <p class="news-card__cat" style="color:var(--c-kultuur)">Kirjandus</p>
+              <h3 class="news-card__title">Eesti kirjanik saab Põhjamaade kirjandusauhinna</h3>
+              <p class="news-card__meta">Eile kell 16:00</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </div><!-- /page-home -->
+
+
+    <!-- ═══════════════════ SPORT PAGE ═══════════════════ -->
+    <div id="page-sport" class="page" aria-label="Sport">
+      <div class="sph">
+        <div class="sph__in wrap">
+          <div>
+            <h1 class="sph__title">
+              <span class="sph__dot" aria-hidden="true"></span>Sport
+            </h1>
+            <p class="sph__desc">Eesti ja maailma spordiuudised</p>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="topic-filters" role="group" aria-label="Spordialad">
+          <button class="tf is-active" aria-pressed="true">Kõik</button>
+          <button class="tf" aria-pressed="false">Jalgpall</button>
+          <button class="tf" aria-pressed="false">Korvpall</button>
+          <button class="tf" aria-pressed="false">Tennis</button>
+          <button class="tf" aria-pressed="false">Kergejõustik</button>
+          <button class="tf" aria-pressed="false">Suusatamine</button>
+          <button class="tf" aria-pressed="false">Autosport</button>
+          <button class="tf" aria-pressed="false">Sulgpall</button>
+        </div>
+        <div class="two-col">
+          <section aria-label="Spordi uudised">
+            <div class="news-grid">
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/sp1/400/225" alt="Jalgpalli mäng" loading="lazy">
+                </div>
+                <p class="news-card__cat">Jalgpall</p>
+                <h3 class="news-card__title">Flora kindlustas Meistriliigas liidrikoha minimaalselt</h3>
+                <p class="news-card__meta">1 tund tagasi</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/sp2/400/225" alt="Korvpall" loading="lazy">
+                </div>
+                <p class="news-card__cat">Korvpall</p>
+                <h3 class="news-card__title">Korvpallikoondis alistab EM-eelses kontrollis Läti 87:76</h3>
+                <p class="news-card__meta">2 tundi tagasi</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/sp3/400/225" alt="Tennis" loading="lazy">
+                </div>
+                <p class="news-card__cat">Tennis</p>
+                <h3 class="news-card__title">Kontaveit: minu karjäär oli ajaloo tähtsaim hetk</h3>
+                <p class="news-card__meta">4 tundi tagasi</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/sp4/400/225" alt="Triatlon" loading="lazy">
+                </div>
+                <p class="news-card__cat">Triatleet</p>
+                <h3 class="news-card__title">Eesti triatleedid säravad Euroopa karikasarjas</h3>
+                <p class="news-card__meta">5 tundi tagasi</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/sp5/400/225" alt="Ralli" loading="lazy">
+                </div>
+                <p class="news-card__cat">Autosport</p>
+                <h3 class="news-card__title">Männiku ralli: eestlane triumfeerib koduvõistlusel</h3>
+                <p class="news-card__meta">Eile</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/sp6/400/225" alt="Kergejõustik" loading="lazy">
+                </div>
+                <p class="news-card__cat">Kergejõustik</p>
+                <h3 class="news-card__title">Kergejõustiku MM-etapil kaks medalit Eestile</h3>
+                <p class="news-card__meta">Eile kell 22:00</p>
+              </article>
+            </div>
+          </section>
+          <aside aria-label="Sport – lisateave">
+            <div class="sidebar-widget">
+              <h2 class="sidebar-widget__title">Enim loetud</h2>
+              <ol class="most-read" aria-label="Enim loetud spordiartiklid">
+                <li onclick="navigate('article');" tabindex="0">
+                  <span class="most-read__num" aria-hidden="true">1</span>Flora kindlustas Meistriliigas liidrikoha
+                </li>
+                <li onclick="navigate('article');" tabindex="0">
+                  <span class="most-read__num" aria-hidden="true">2</span>Kontaveit räägib oma karjäärist
+                </li>
+                <li onclick="navigate('article');" tabindex="0">
+                  <span class="most-read__num" aria-hidden="true">3</span>Korvpallikoondise uus peatreener
+                </li>
+                <li onclick="navigate('article');" tabindex="0">
+                  <span class="most-read__num" aria-hidden="true">4</span>Kergejõustiku MM – Eesti medalid
+                </li>
+                <li onclick="navigate('article');" tabindex="0">
+                  <span class="most-read__num" aria-hidden="true">5</span>Eesti jalgpallikoondis – järgmised mängud
+                </li>
+              </ol>
+            </div>
+            <div class="sidebar-widget">
+              <h2 class="sidebar-widget__title">Teemad</h2>
+              <nav class="tag-cloud" aria-label="Spordi teemad">
+                <a href="#" class="tag">Jalgpall</a>
+                <a href="#" class="tag">Korvpall</a>
+                <a href="#" class="tag">Tennis</a>
+                <a href="#" class="tag">Kergejõustik</a>
+                <a href="#" class="tag">Suusatamine</a>
+                <a href="#" class="tag">Autosport</a>
+                <a href="#" class="tag">Ujumine</a>
+                <a href="#" class="tag">Sulgpall</a>
+                <a href="#" class="tag">MMA</a>
+              </nav>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div><!-- /page-sport -->
+
+
+    <!-- ═══════════════════ KULTUUR PAGE ═══════════════════ -->
+    <div id="page-kultuur" class="page" aria-label="Kultuur">
+      <div class="sph">
+        <div class="sph__in wrap">
+          <div>
+            <h1 class="sph__title"><span class="sph__dot" aria-hidden="true"></span>Kultuur</h1>
+            <p class="sph__desc">Eesti ja maailma kultuuriuudised</p>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="topic-filters" role="group" aria-label="Kultuurivaldkonnad">
+          <button class="tf is-active" aria-pressed="true">Kõik</button>
+          <button class="tf" aria-pressed="false">Muusika</button>
+          <button class="tf" aria-pressed="false">Teater</button>
+          <button class="tf" aria-pressed="false">Film</button>
+          <button class="tf" aria-pressed="false">Kirjandus</button>
+          <button class="tf" aria-pressed="false">Kunst</button>
+          <button class="tf" aria-pressed="false">Rahvakultuur</button>
+        </div>
+        <div class="two-col">
+          <section aria-label="Kultuuriuudised">
+            <div class="news-grid">
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/k1/400/225" alt="Teatrilava" loading="lazy">
+                </div>
+                <p class="news-card__cat">Teater</p>
+                <h3 class="news-card__title">Endla teater avab uue hooaja pidulike etendustega</h3>
+                <p class="news-card__meta">3 tundi tagasi</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/k2/400/225" alt="Ooper" loading="lazy">
+                  <span class="news-card__badge badge-video" aria-label="Videouudis">▶ Video</span>
+                </div>
+                <p class="news-card__cat">Muusika</p>
+                <h3 class="news-card__title">Eesti Rahvusooper esitleb Wagneri suurteost</h3>
+                <p class="news-card__meta">5 tundi tagasi</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/k3/400/225" alt="Film" loading="lazy">
+                </div>
+                <p class="news-card__cat">Film</p>
+                <h3 class="news-card__title">Eesti film „Talvine vaikelu" läheb Cannes'i filmifestivalile</h3>
+                <p class="news-card__meta">Eile</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/k4/400/225" alt="Raamat" loading="lazy">
+                </div>
+                <p class="news-card__cat">Kirjandus</p>
+                <h3 class="news-card__title">Eesti kirjanik saab Põhjamaade kirjandusauhinna</h3>
+                <p class="news-card__meta">Eile kell 16:00</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/k5/400/225" alt="Muusika kontsert" loading="lazy">
+                </div>
+                <p class="news-card__cat">Muusika</p>
+                <h3 class="news-card__title">Nublu uus album „Katkend" vallutab Eesti edetabeleid</h3>
+                <p class="news-card__meta">2 päeva tagasi</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/k6/400/225" alt="Kunst galerii" loading="lazy">
+                </div>
+                <p class="news-card__cat">Kunst</p>
+                <h3 class="news-card__title">KUMU kunstimuuseum avab uue Eesti kunstnike näituse</h3>
+                <p class="news-card__meta">2 päeva tagasi</p>
+              </article>
+            </div>
+          </section>
+          <aside aria-label="Kultuur – lisateave">
+            <div class="sidebar-widget">
+              <h2 class="sidebar-widget__title">Enim loetud</h2>
+              <ol class="most-read">
+                <li onclick="navigate('article');" tabindex="0">
+                  <span class="most-read__num" aria-hidden="true">1</span>Eesti film läheb Cannes'i
+                </li>
+                <li onclick="navigate('article');" tabindex="0">
+                  <span class="most-read__num" aria-hidden="true">2</span>Rahvusooper – uued etendused
+                </li>
+                <li onclick="navigate('article');" tabindex="0">
+                  <span class="most-read__num" aria-hidden="true">3</span>Eesti kirjanik saab auhinna
+                </li>
+                <li onclick="navigate('article');" tabindex="0">
+                  <span class="most-read__num" aria-hidden="true">4</span>Nublu uus album müügirekord
+                </li>
+              </ol>
+            </div>
+            <div class="sidebar-widget">
+              <h2 class="sidebar-widget__title">Teemad</h2>
+              <nav class="tag-cloud">
+                <a href="#" class="tag">Muusika</a>
+                <a href="#" class="tag">Teater</a>
+                <a href="#" class="tag">Film</a>
+                <a href="#" class="tag">Kirjandus</a>
+                <a href="#" class="tag">Kunst</a>
+                <a href="#" class="tag">Kino</a>
+                <a href="#" class="tag">Festival</a>
+                <a href="#" class="tag">Laulupeod</a>
+              </nav>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div><!-- /page-kultuur -->
+
+
+    <!-- ═══════════════════ EETER PAGE ═══════════════════ -->
+    <div id="page-eeter" class="page" aria-label="Eeter">
+      <div class="sph">
+        <div class="sph__in wrap">
+          <div>
+            <h1 class="sph__title"><span class="sph__dot" aria-hidden="true"></span>Eeter</h1>
+            <p class="sph__desc">ERR TV ja raadio saated, otseülekanded</p>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="topic-filters" role="group" aria-label="Eetrikanali filter">
+          <button class="tf is-active" aria-pressed="true">Kõik</button>
+          <button class="tf" aria-pressed="false">ETV</button>
+          <button class="tf" aria-pressed="false">ETV2</button>
+          <button class="tf" aria-pressed="false">Vikerraadio</button>
+          <button class="tf" aria-pressed="false">Raadio 2</button>
+          <button class="tf" aria-pressed="false">Klassikaraadio</button>
+        </div>
+        <div class="two-col">
+          <section aria-label="Eetrisaated">
+            <div class="news-grid">
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/e1/400/225" alt="ETV stuudio" loading="lazy">
+                  <span class="news-card__badge badge-live" aria-label="Otseülekanne käib">Otse</span>
+                </div>
+                <p class="news-card__cat">ETV</p>
+                <h3 class="news-card__title">Aktuaalne kaamera – vaata otsesaadet</h3>
+                <p class="news-card__meta">Täna kell 21:00</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/e2/400/225" alt="Dokfilm" loading="lazy">
+                  <span class="news-card__badge badge-video" aria-label="Videouudis">▶ Video</span>
+                </div>
+                <p class="news-card__cat">ETV2</p>
+                <h3 class="news-card__title">Pealtnägija: uus saajaosa räägib sotsiaalpettusest</h3>
+                <p class="news-card__meta">Täna kell 20:00</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/e3/400/225" alt="Raadio stuudio" loading="lazy">
+                </div>
+                <p class="news-card__cat">Vikerraadio</p>
+                <h3 class="news-card__title">Vikerhommik: põgenemine tarbimisühiskonnast</h3>
+                <p class="news-card__meta">Homme kell 7:05</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/e4/400/225" alt="Jupiter logo" loading="lazy">
+                </div>
+                <p class="news-card__cat">Jupiter</p>
+                <h3 class="news-card__title">Jupiter märtsis: uued sarjad ja tippfilmid</h3>
+                <p class="news-card__meta">Vaata järele</p>
+              </article>
+            </div>
+          </section>
+          <aside aria-label="Eeter – lisateave">
+            <div class="sidebar-widget">
+              <h2 class="sidebar-widget__title">Täna eetris</h2>
+              <ol class="most-read">
+                <li onclick="navigate('article');" tabindex="0">
+                  <span class="most-read__num" aria-hidden="true" style="color:var(--c-eeter)">19:00</span>Jõhvi kontsert – ETV otseülekanne
+                </li>
+                <li onclick="navigate('article');" tabindex="0">
+                  <span class="most-read__num" aria-hidden="true" style="color:var(--c-eeter)">20:00</span>Pealtnägija – ETV2
+                </li>
+                <li onclick="navigate('article');" tabindex="0">
+                  <span class="most-read__num" aria-hidden="true" style="color:var(--c-eeter)">21:00</span>Aktuaalne kaamera – ETV
+                </li>
+                <li onclick="navigate('article');" tabindex="0">
+                  <span class="most-read__num" aria-hidden="true" style="color:var(--c-eeter)">21:30</span>Sport – ETV
+                </li>
+              </ol>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div><!-- /page-eeter -->
+
+
+    <!-- ═══════════════════ NOVAATOR PAGE ═══════════════════ -->
+    <div id="page-novaator" class="page" aria-label="Novaator">
+      <div class="sph">
+        <div class="sph__in wrap">
+          <div>
+            <h1 class="sph__title"><span class="sph__dot" aria-hidden="true"></span>Novaator</h1>
+            <p class="sph__desc">Teadus, tehnoloogia ja innovatsioon</p>
+          </div>
+        </div>
+      </div>
+      <div class="wrap">
+        <div class="topic-filters" role="group" aria-label="Novaatori valdkonnad">
+          <button class="tf is-active" aria-pressed="true">Kõik</button>
+          <button class="tf" aria-pressed="false">Tervishoid</button>
+          <button class="tf" aria-pressed="false">Tehnoloogia</button>
+          <button class="tf" aria-pressed="false">Kosmos</button>
+          <button class="tf" aria-pressed="false">Loodus</button>
+          <button class="tf" aria-pressed="false">AI</button>
+        </div>
+        <div class="two-col">
+          <section aria-label="Novaatori uudised">
+            <div class="news-grid">
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/nv1/400/225" alt="Labori mikroskoop" loading="lazy">
+                </div>
+                <p class="news-card__cat">Tervishoid</p>
+                <h3 class="news-card__title">TalTechi tehisintellekt diagnoosib vähki 98% täpsusega</h3>
+                <p class="news-card__meta">2 tundi tagasi</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/nv2/400/225" alt="Teadlased laboris" loading="lazy">
+                </div>
+                <p class="news-card__cat">Teadus</p>
+                <h3 class="news-card__title">Tartu Ülikool avastab uue materjali kvanttarvutuses</h3>
+                <p class="news-card__meta">5 tundi tagasi</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/nv3/400/225" alt="Satelliit kosmoses" loading="lazy">
+                </div>
+                <p class="news-card__cat">Kosmos</p>
+                <h3 class="news-card__title">Eesti satelliit ESTCube-3 läheb orbiidile 2026. aastal</h3>
+                <p class="news-card__meta">Eile</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/nv4/400/225" alt="Start-up kontor" loading="lazy">
+                </div>
+                <p class="news-card__cat">AI</p>
+                <h3 class="news-card__title">Tallinna start-up arendab AI lahendust riigiasutustele</h3>
+                <p class="news-card__meta">2 päeva tagasi</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/nv5/400/225" alt="Gümnasistid" loading="lazy">
+                </div>
+                <p class="news-card__cat">Haridus</p>
+                <h3 class="news-card__title">Türi gümnasistid võidavad rahvusvahelisel teaduskonkursil</h3>
+                <p class="news-card__meta">3 päeva tagasi</p>
+              </article>
+              <article class="news-card" onclick="navigate('article');" tabindex="0">
+                <div class="news-card__img">
+                  <img src="https://picsum.photos/seed/nv6/400/225" alt="Digikaart" loading="lazy">
+                </div>
+                <p class="news-card__cat">Tehnoloogia</p>
+                <h3 class="news-card__title">Eesti digiidentiteet on maailma parim – uuring kinnitab</h3>
+                <p class="news-card__meta">Nädal tagasi</p>
+              </article>
+            </div>
+          </section>
+          <aside aria-label="Novaator – lisateave">
+            <div class="sidebar-widget">
+              <h2 class="sidebar-widget__title">Enim loetud</h2>
+              <ol class="most-read">
+                <li onclick="navigate('article');" tabindex="0">
+                  <span class="most-read__num" aria-hidden="true">1</span>TalTechi vähidiagnoos 98%
+                </li>
+                <li onclick="navigate('article');" tabindex="0">
+                  <span class="most-read__num" aria-hidden="true">2</span>ESTCube-3 kosmosesse 2026
+                </li>
+                <li onclick="navigate('article');" tabindex="0">
+                  <span class="most-read__num" aria-hidden="true">3</span>Eesti digiidentiteet maailmaparim
+                </li>
+              </ol>
+            </div>
+            <div class="sidebar-widget">
+              <h2 class="sidebar-widget__title">Teemad</h2>
+              <nav class="tag-cloud">
+                <a href="#" class="tag">AI</a>
+                <a href="#" class="tag">Kosmos</a>
+                <a href="#" class="tag">Meditsiin</a>
+                <a href="#" class="tag">Kvantarvuti</a>
+                <a href="#" class="tag">Kliima</a>
+                <a href="#" class="tag">Rohetehnoloogia</a>
+              </nav>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div><!-- /page-novaator -->
+
+
+    <!-- ═══════════════════ INFO PAGE ═══════════════════ -->
+    <div id="page-info" class="page" aria-label="Info">
+      <div class="sph">
+        <div class="sph__in wrap">
+          <div>
+            <h1 class="sph__title"><span class="sph__dot" aria-hidden="true"></span>Info</h1>
+            <p class="sph__desc">Faktid, kontekst, selgitused</p>
+          </div>
+        </div>
+      </div>
+      <div class="wrap" style="padding-top:var(--sp-xl)">
+        <div class="news-grid">
+          <article class="news-card" onclick="navigate('article');" tabindex="0">
+            <div class="news-card__img">
+              <img src="https://picsum.photos/seed/i1/400/225" alt="Infograafika" loading="lazy">
+            </div>
+            <p class="news-card__cat">Selgitused</p>
+            <h3 class="news-card__title">Mida tähendab riigieelarve defitsiit igapäevaelus?</h3>
+            <p class="news-card__meta">2 tundi tagasi</p>
+          </article>
+          <article class="news-card" onclick="navigate('article');" tabindex="0">
+            <div class="news-card__img">
+              <img src="https://picsum.photos/seed/i2/400/225" alt="Kaart" loading="lazy">
+            </div>
+            <p class="news-card__cat">Faktid</p>
+            <h3 class="news-card__title">Eesti NATO-kohustused – mis on tehtud, mis ootab?</h3>
+            <p class="news-card__meta">Eile</p>
+          </article>
+          <article class="news-card" onclick="navigate('article');" tabindex="0">
+            <div class="news-card__img">
+              <img src="https://picsum.photos/seed/i3/400/225" alt="Joonistus" loading="lazy">
+            </div>
+            <p class="news-card__cat">Kontekst</p>
+            <h3 class="news-card__title">Kuidas toimib Eesti kiirabisüsteem?</h3>
+            <p class="news-card__meta">3 päeva tagasi</p>
+          </article>
+          <article class="news-card" onclick="navigate('article');" tabindex="0">
+            <div class="news-card__img">
+              <img src="https://picsum.photos/seed/i4/400/225" alt="Statistika" loading="lazy">
+            </div>
+            <p class="news-card__cat">Andmed</p>
+            <h3 class="news-card__title">Eesti rahvastik 2025: numbrid, mis üllatavad</h3>
+            <p class="news-card__meta">Nädal tagasi</p>
+          </article>
+        </div>
+      </div>
+    </div><!-- /page-info -->
+
+
+    <!-- ═══════════════════ ARTICLE PAGE ═══════════════════ -->
+    <div id="page-article" class="page" aria-label="Artikli vaade">
+      <div class="article-wrap">
+        <!-- WCAG 2.4.8 – Breadcrumb -->
+        <nav class="breadcrumb" aria-label="Lehekülje asukoht">
+          <a href="#" onclick="navigate('home');return false;">Avaleht</a>
+          <span class="breadcrumb__sep" aria-hidden="true">›</span>
+          <a href="#" onclick="navigate('home');return false;" id="article-section-link">Eesti</a>
+          <span class="breadcrumb__sep" aria-hidden="true">›</span>
+          <span aria-current="page">Eesti võtab üle NATO küberkaitsekeskuse eesistujakoha</span>
+        </nav>
+
+        <span class="art-cat">Eesti</span>
+        <h1 class="art-title">Eesti võtab üle NATO küberkaitsekeskuse eesistujakoha</h1>
+
+        <p class="art-lead">
+          Tallinnasse rajatud NATO koostööküberkaitsekomepetentsikeskus CCDCOE teatas esmaspäeval, et Eesti
+          võtab veebruaris üle asutusekoha presidentsuse. See on esimene kord, kui Eesti korraldab
+          keskuse pikaajalisi strateegiaid alalise juhtriigina.
+        </p>
+
+        <div class="art-meta">
+          <div class="art-meta__author">
+            <div class="avatar" aria-hidden="true">KJ</div>
+            <div>
+              <p class="art-meta__name">Karin Jürgens</p>
+              <p class="art-meta__date"><time datetime="2025-03-13">13. märts 2025 · 4 min lugemist</time></p>
+            </div>
+          </div>
+          <div class="art-meta__right">
+            <button class="share-btn" aria-label="Jaga Facebookis">𝒻 Jaga</button>
+            <button class="share-btn" aria-label="Jaga lingina">🔗 Kopeeri link</button>
+          </div>
+        </div>
+
+        <figure class="art-img">
+          <img src="https://picsum.photos/seed/artmain/1200/675"
+               alt="NATO küberkaitsekeskuse CCDCOE hoone Tallinnas Filtri teel"
+               loading="eager">
+        </figure>
+        <figcaption class="art-caption">
+          NATO CCDCOE peakorter asub Tallinnas. <cite>Foto: ERR / Kairit Leibur</cite>
+        </figcaption>
+
+        <div class="art-body">
+          <p>
+            Küberkaitsekeskus CCDCOE (Cooperative Cyber Defence Centre of Excellence) asutati 2008. aastal ning
+            sellest on saanud maailma juhtiv organisatsioon küberkaitse-alaste teadmiste kogumisel ja jagamisel.
+            Keskuses töötab üle 200 eksperdi enam kui 30 riigist. Eesti eesistumine tähendab, et
+            meie riigi esindajad vastutavad strateegiliste prioriteetide määratlemise eest järgmise kahe aasta jooksul.
+          </p>
+
+          <h2>Mida eesistumine tähendab praktiliselt?</h2>
+
+          <p>
+            CCDCOE direktori Jan Stinisseni sõnul annab eesistujariigi staatus Eestile võimaluse rõhutada
+            teemasid, mis on meie julgeolekust lähtuvalt kõige olulisemad. "Eesti on küberkaitsevaldkonnas
+            üks väheseid riike, kellel on nii kogemus kui ka usaldusväärne maine," ütles Stinissen pressiteates.
+          </p>
+
+          <blockquote cite="https://ccdcoe.org">
+            „Eesti eesistumine CCDCOE-s on loomulik jätk meie pikaajalisele rollile küberruumi kaitsjana.
+            Oleme selleks valmistunud aastaid."
+            <footer>— Kaitseminister Hanno Pevkur</footer>
+          </blockquote>
+
+          <p>
+            Kaitseministeeriumi hinnangul on eesistumine tugev signaal liitlastele, et Eesti panustab
+            aktiivselt kolektiivsesse kaitssevõimekusse. Lähikuudel korraldab CCDCOE Tallinnas kaks
+            suurt rahvusvahelist õppust ja konverentsi, millest võtab osa üle 500 eksperdi kogu maailmast.
+          </p>
+
+          <p>
+            Lisaks eesistumisele investeerib Eesti sel aastal CCDCOE tegevusse rekordilist 2,4 miljonit eurot,
+            mis on 18% rohkem kui eelmisel aastal. Kaitseministeeriumi teatel kasutatakse lisaraha
+            peamiselt tehisintellekti ja küberhübriidohtude uurimiseks.
+          </p>
+        </div>
+
+        <!-- Article tags (WCAG: navigable section) -->
+        <div class="art-tags" aria-label="Artiklite teemad">
+          <strong style="font-size:.8125rem;color:var(--c-text-2);align-self:center;">Teemad:</strong>
+          <a href="#" class="art-tag">NATO</a>
+          <a href="#" class="art-tag">Küberkaitse</a>
+          <a href="#" class="art-tag">CCDCOE</a>
+          <a href="#" class="art-tag">Tallinn</a>
+          <a href="#" class="art-tag">Julgeolek</a>
+          <a href="#" class="art-tag">Eesti</a>
+        </div>
+
+        <!-- Related articles -->
+        <section class="related" aria-labelledby="related-heading">
+          <h2 class="related__title" id="related-heading">Seotud artiklid</h2>
+          <div class="related-grid">
+            <article class="news-card" onclick="navigate('article');" tabindex="0">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/r1/400/225" alt="NATO lipp" loading="lazy">
+              </div>
+              <p class="news-card__cat">Eesti</p>
+              <h3 class="news-card__title">Eesti NATO-kohusted: tähtaeg 2030</h3>
+              <p class="news-card__meta">Eile</p>
+            </article>
+            <article class="news-card" onclick="navigate('article');" tabindex="0">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/r2/400/225" alt="Küberturbe spetsialist" loading="lazy">
+              </div>
+              <p class="news-card__cat">Novaator</p>
+              <h3 class="news-card__title">Küberturvalisus 2025: Eesti eksperdid hoiatavad kasvavatest riskidest</h3>
+              <p class="news-card__meta">2 päeva tagasi</p>
+            </article>
+            <article class="news-card" onclick="navigate('article');" tabindex="0">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/r3/400/225" alt="Stoltenberg ja Kallas" loading="lazy">
+              </div>
+              <p class="news-card__cat">Euroopa</p>
+              <h3 class="news-card__title">NATO peasekretär Stoltenberg külastab Tallinna aprilli alguses</h3>
+              <p class="news-card__meta">3 päeva tagasi</p>
+            </article>
+          </div>
+        </section>
+      </div>
+    </div><!-- /page-article -->
+
+
+    <!-- ═══════════════════ SEARCH PAGE ═══════════════════ -->
+    <div id="page-search" class="page" aria-label="Otsingutulemused">
+      <div class="search-hero">
+        <div class="wrap">
+          <h1>Otsing</h1>
+          <form class="search-form-big" role="search" aria-label="Artiklite otsing" onsubmit="return false;">
+            <label for="search-big-input" class="sr-only">Otsi artikleid</label>
+            <input id="search-big-input" type="search" value="NATO küberkaitse"
+                   aria-label="Otsingusõna" autocomplete="off">
+            <button type="submit" aria-label="Otsi">Otsi</button>
+          </form>
+        </div>
+      </div>
+      <div class="search-results wrap">
+        <h2 aria-live="polite" aria-atomic="true">Leiti 48 tulemust otsingule „NATO küberkaitse"</h2>
+        <div style="margin-top:var(--sp-xl)">
+          <div class="news-grid">
+            <article class="news-card" onclick="navigate('article');" tabindex="0">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/artmain/400/225" alt="CCDCOE hoone" loading="lazy">
+              </div>
+              <p class="news-card__cat">Eesti</p>
+              <h3 class="news-card__title">Eesti võtab üle NATO küberkaitsekeskuse eesistujakoha</h3>
+              <p class="news-card__meta">Täna · 4 min lugemist</p>
+            </article>
+            <article class="news-card" onclick="navigate('article');" tabindex="0">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/r1/400/225" alt="NATO lipp" loading="lazy">
+              </div>
+              <p class="news-card__cat">Eesti</p>
+              <h3 class="news-card__title">Eesti NATO-kohustused: mis on tehtud, mis ootab</h3>
+              <p class="news-card__meta">Eile</p>
+            </article>
+            <article class="news-card" onclick="navigate('article');" tabindex="0">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/r2/400/225" alt="Server" loading="lazy">
+              </div>
+              <p class="news-card__cat">Novaator</p>
+              <h3 class="news-card__title">Küberturvalisus 2025: Eesti eksperdid hoiatavad</h3>
+              <p class="news-card__meta">2 päeva tagasi</p>
+            </article>
+            <article class="news-card" onclick="navigate('article');" tabindex="0">
+              <div class="news-card__img">
+                <img src="https://picsum.photos/seed/r3/400/225" alt="Kohtumine" loading="lazy">
+              </div>
+              <p class="news-card__cat">Euroopa</p>
+              <h3 class="news-card__title">NATO peasekretär külastab Tallinna aprilli alguses</h3>
+              <p class="news-card__meta">3 päeva tagasi</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div><!-- /page-search -->
+
+  </main>
+  <!-- Footer (WCAG landmark: contentinfo) -->
+  <footer role="contentinfo">
+    <div class="wrap">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="err-badge" aria-hidden="true">E/R</div>
+          <div class="footer__brand-name">Eesti Rahvusringhääling</div>
+          <div class="footer__brand-sub">Avalik-õiguslik meedia</div>
+        </div>
+        <nav aria-label="ERR portaalid">
+          <div class="footer__col-h">Portaalid</div>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link" onclick="navigate('home');return false;">Uudised – err.ee</a></li>
+            <li><a href="#" class="footer__link">Jupiter – jupiter.err.ee</a></li>
+            <li><a href="#" class="footer__link">Vikerraadio</a></li>
+            <li><a href="#" class="footer__link">Raadio 2</a></li>
+            <li><a href="#" class="footer__link">Klassikaraadio</a></li>
+            <li><a href="#" class="footer__link">Raadio 4</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Uudiste rubriigid">
+          <div class="footer__col-h">Rubriigid</div>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link" onclick="navigate('sport');return false;">Sport</a></li>
+            <li><a href="#" class="footer__link" onclick="navigate('kultuur');return false;">Kultuur</a></li>
+            <li><a href="#" class="footer__link" onclick="navigate('eeter');return false;">Eeter</a></li>
+            <li><a href="#" class="footer__link" onclick="navigate('novaator');return false;">Novaator</a></li>
+            <li><a href="#" class="footer__link" onclick="navigate('info');return false;">Info</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Teema">
+          <div class="footer__col-h">Teema</div>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Eesti</a></li>
+            <li><a href="#" class="footer__link">Maailm</a></li>
+            <li><a href="#" class="footer__link">Majandus</a></li>
+            <li><a href="#" class="footer__link">Keskkond</a></li>
+            <li><a href="#" class="footer__link">Tartu</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="ERR info">
+          <div class="footer__col-h">ERR</div>
+          <ul class="footer__links">
+            <li><a href="#" class="footer__link">Meist</a></li>
+            <li><a href="#" class="footer__link">Toimetuse põhimõtted</a></li>
+            <li><a href="#" class="footer__link">Ligipääsetavus</a></li>
+            <li><a href="#" class="footer__link">Kontakt</a></li>
+            <li><a href="#" class="footer__link">Privaatsuspoliitika</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2025 Eesti Rahvusringhääling. Kõik õigused kaitstud.</span>
+        <nav class="footer__social" aria-label="Sotsiaalmeedia">
+          <a href="#" class="soc" aria-label="ERR Facebookis">f</a>
+          <a href="#" class="soc" aria-label="ERR X platvormil">𝕏</a>
+          <a href="#" class="soc" aria-label="ERR Instagramis">▶</a>
+          <a href="#" class="soc" aria-label="ERR YouTubes">▷</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <script>
+    /**
+     * ERR Uudisportaal – Prototüübi navigatsioon
+     * Haldab lehe vahetust, rubriigi aktsendivärvi ja ARIA olekuid.
+     */
+
+    const SECTIONS = {
+      home:     { id: 'page-home',     title: 'ERR Uudised – err.ee',          brand: 'ERR Uudised', domain: 'err.ee',         section: 'uudised', navId: 'nav-home'     },
+      sport:    { id: 'page-sport',    title: 'Sport – err.ee',                brand: 'Sport',       domain: 'sport.err.ee',   section: 'sport',   navId: 'nav-sport'    },
+      kultuur:  { id: 'page-kultuur',  title: 'Kultuur – err.ee',              brand: 'Kultuur',     domain: 'kultuur.err.ee', section: 'kultuur', navId: 'nav-kultuur'  },
+      eeter:    { id: 'page-eeter',    title: 'Eeter – err.ee',                brand: 'Eeter',       domain: 'eeter.err.ee',   section: 'eeter',   navId: 'nav-eeter'    },
+      novaator: { id: 'page-novaator', title: 'Novaator – err.ee',             brand: 'Novaator',    domain: 'novaator.err.ee',section: 'novaator',navId: 'nav-novaator' },
+      info:     { id: 'page-info',     title: 'Info – err.ee',                 brand: 'Info',        domain: 'info.err.ee',    section: 'info',    navId: 'nav-info'     },
+      article:  { id: 'page-article',  title: 'Eesti võtab üle NATO küberkaitsekeskuse eesistujakoha – err.ee',
+                                                                                brand: 'ERR Uudised', domain: 'err.ee',         section: 'uudised', navId: 'nav-home'     },
+      search:   { id: 'page-search',   title: 'Otsing: NATO küberkaitse – err.ee',
+                                                                                brand: 'ERR Uudised', domain: 'err.ee',         section: 'uudised', navId: 'nav-home'     },
+    };
+
+    let previousSection = 'home';
+
+    function navigate(target) {
+      const cfg = SECTIONS[target];
+      if (!cfg) return;
+
+      // Store previous for back-navigation from article
+      if (target !== 'article' && target !== 'search') {
+        previousSection = target;
+      }
+
+      // 1. Hide all pages
+      document.querySelectorAll('.page').forEach(p => {
+        p.classList.remove('is-active');
+        p.hidden = true;
+      });
+
+      // 2. Show target page
+      const page = document.getElementById(cfg.id);
+      if (page) {
+        page.classList.add('is-active');
+        page.hidden = false;
+        // Move focus to main for WCAG 2.4.3
+        const main = document.getElementById('main-content');
+        if (main) { main.focus(); }
+      }
+
+      // 3. Update page title (WCAG 2.4.2)
+      document.title = cfg.title;
+
+      // 4. Update body data-section for CSS accent colour
+      document.documentElement.setAttribute('data-section', cfg.section);
+
+      // 5. Update portal nav: brand name + domain
+      const brandName   = document.getElementById('portal-brand-name');
+      const brandDomain = document.getElementById('portal-brand-domain');
+      if (brandName)   brandName.textContent   = cfg.brand;
+      if (brandDomain) brandDomain.textContent = cfg.domain;
+
+      // 6. Update portal nav active link (WCAG 4.1.2 aria-current)
+      document.querySelectorAll('.pnav__link').forEach(link => {
+        link.classList.remove('is-active');
+        link.removeAttribute('aria-current');
+      });
+      const activeNav = document.getElementById(cfg.navId);
+      if (activeNav) {
+        activeNav.classList.add('is-active');
+        activeNav.setAttribute('aria-current', 'page');
+      }
+
+      // 7. Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      // 8. Update article breadcrumb section link if navigating to article
+      if (target === 'article') {
+        const secLink = document.getElementById('article-section-link');
+        const prevCfg = SECTIONS[previousSection];
+        if (secLink && prevCfg) {
+          secLink.textContent = prevCfg.brand;
+          secLink.onclick = () => { navigate(previousSection); return false; };
+        }
+      }
+    }
+
+    // Topic filter toggle (WCAG aria-pressed)
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.topic-filters .tf').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const parent = btn.closest('.topic-filters');
+          parent.querySelectorAll('.tf').forEach(b => {
+            b.classList.remove('is-active');
+            b.setAttribute('aria-pressed', 'false');
+          });
+          btn.classList.add('is-active');
+          btn.setAttribute('aria-pressed', 'true');
+        });
+      });
+
+      // Keyboard navigation for article cards (Enter = click)
+      document.querySelectorAll('[tabindex="0"][onclick]').forEach(el => {
+        el.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            el.click();
+          }
+        });
+      });
+
+      // Initialise all pages as hidden except the active one
+      document.querySelectorAll('.page').forEach(p => {
+        if (!p.classList.contains('is-active')) {
+          p.hidden = true;
+        }
+      });
+    });
+</script>
+</body>
+</html>
